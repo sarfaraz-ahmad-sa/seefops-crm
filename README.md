@@ -287,10 +287,13 @@ The repository contains the full Dolibarr 24.0.4 core plus the SEEF Ops module a
 ├── tools/                           ← operations scripts (see below)
 ├── launchd/                         ← macOS LaunchAgent plists (web server + nightly maintenance)
 ├── docs/
-│   ├── index.html                   ← static product tour (GitHub Pages) with embedded demo video
+│   ├── index.html                   ← static product tour (GitHub Pages): embedded demo video, lightbox gallery, FAQ, JSON-LD/OG meta
+│   ├── favicon.svg                  ← SEEF Ops brand mark
+│   ├── apple-touch-icon.png
 │   ├── media/
 │   │   ├── seefops-full-demo.mp4    ← 59-second full product demo (1280×720, H.264, 3.6 MB)
-│   │   └── seefops-full-demo-poster.jpg
+│   │   ├── seefops-full-demo-poster.jpg
+│   │   └── og-card.png              ← 1200×630 social share card
 │   └── screenshots/                 ← PNG screenshots used by README and tour
 ├── backups/                         ← runtime DB dumps + document archives (gitignored)
 ├── logs/                            ← runtime logs (gitignored)
