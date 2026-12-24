@@ -16,7 +16,7 @@
 
 </div>
 
-![SEEF Ops dashboard](docs/screenshots/dashboard.png)
+![SEEF Ops dashboard](docs/screenshots/dashboard.png?v=3)
 
 ---
 
@@ -113,52 +113,52 @@ The full application is running on the reference machine at:
 ### Dashboard
 KPI cards (Total leads, Won deals, Revenue, Weighted pipeline, Open pipeline), configurable period, per-user or all-team scope, monthly targets and acquisition cost inputs.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard.png?v=3)
 
 ### Pipeline
 Every lead with stage, source, owner, next follow-up and revenue. Filters, duplicate flag, bulk assignment hook, and an **Add new lead** flow.
 
-![Pipeline](docs/screenshots/pipeline.png)
+![Pipeline](docs/screenshots/pipeline.png?v=3)
 
 ### Lead detail
 Full lead card: stage, outcome, notes, follow-up history, response logging, duplicate links, edit and delete.
 
-![Lead detail](docs/screenshots/lead-detail.png)
+![Lead detail](docs/screenshots/lead-detail.png?v=3)
 
 ### Today's Work
 The marketer's daily worklist: follow-ups due, overdue and stale leads.
 
-![Today's Work](docs/screenshots/todays-work.png)
+![Today's Work](docs/screenshots/todays-work.png?v=3)
 
 ### Lead Data Bank
 All leads searchable in one place, with duplicate review, owner filters and export-ready tables.
 
-![Lead Data Bank](docs/screenshots/lead-databank.png)
+![Lead Data Bank](docs/screenshots/lead-databank.png?v=3)
 
 ### Team Performance
 Per-marketer performance matrix — new leads, won deals, conversion, revenue, hours and activity in the selected period.
 
-![Team performance](docs/screenshots/team-performance.png)
+![Team performance](docs/screenshots/team-performance.png?v=3)
 
 ### Machinery Sales
 Equipment catalogue, new quotation flow and sales pipeline, plus branded PDF models for proposals, sales orders and invoices.
 
-![Machinery sales](docs/screenshots/machinery-sales.png)
+![Machinery sales](docs/screenshots/machinery-sales.png?v=3)
 
 ### HR & Payroll
 Attendance register, attendance import, payroll and HR dashboard tabs.
 
-![HR & Payroll](docs/screenshots/hr-payroll.png)
+![HR & Payroll](docs/screenshots/hr-payroll.png?v=3)
 
 ### Access control
 Location master (Karachi, Lahore, Islamabad yards), user-to-location assignment, role profiles, and optional strict location scoping.
 
-![Access control](docs/screenshots/access-control.png)
+![Access control](docs/screenshots/access-control.png?v=3)
 
 ### Login
 Branded SEEF Ops login page with company logo and favicon.
 
-![Login](docs/screenshots/login.png)
+![Login](docs/screenshots/login.png?v=3)
 
 ### Other screens
 - **Lead Distribution** — manual or rule-based allocation with round-robin and load-balance modes.
