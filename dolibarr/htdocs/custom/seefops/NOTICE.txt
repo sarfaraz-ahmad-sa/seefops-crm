@@ -1,0 +1,105 @@
+SEEF Ops Lead Engine — notices and bundled third-party libraries
+Copyright (C) 2026 SEEF Systems. All rights reserved.
+
+================================================================================
+LICENCE OF THIS MODULE
+================================================================================
+
+SEEF Ops (directory htdocs/custom/seefops/)
+Copyright (C) 2026 SEEF Systems.
+
+This module is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+This module is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details:
+<https://www.gnu.org/licenses/>.
+
+It runs on Dolibarr ERP & CRM, which is itself licensed under GPL-3.0-or-later;
+the full licence text is in the COPYING file at the root of the distribution.
+The SEEF Systems and SEEF Ops names are brand names of SEEF Systems.
+
+================================================================================
+Mermaid — js/vendor/mermaid.min.js
+================================================================================
+
+Mermaid is used by the ready-made Mermaid diagrams (js/vendor/mermaid.min.js).
+It is bundled locally so the dashboard works without any outbound request.
+
+Copyright (c) 2014-present, Knut Sveidqvist and the Mermaid contributors
+Licensed under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Upstream source: https://github.com/mermaid-js/mermaid
+Version bundled: 11.x (file header records the exact release)
+
+================================================================================
+Instrument Sans - img/font/
+================================================================================
+
+img/font/instrument-sans-latin.woff2
+img/font/instrument-sans-latin-ext.woff2
+
+Instrument Sans is used as the interface typeface. Both subsets are bundled in
+this module so the application never makes an outbound request to a font CDN.
+
+Copyright 2022 The Instrument Sans Project Authors
+Licensed under the SIL Open Font License, Version 1.1.
+
+Full licence text: https://scripts.sil.org/OFL
+Upstream source:  https://github.com/Instrument/instrument-sans
+
+The SIL Open Font License permits bundling the font with a product, including a
+commercial one, as long as the font files are not sold on their own and the
+Reserved Font Name is respected. "Instrument Sans" is not renamed here.
+
+================================================================================
+SEEF Ops brand assets - img/
+================================================================================
+
+img/seefops-mark.svg
+img/seefops-logo.svg
+img/seefops-logo-white.svg
+img/seefops-favicon.svg
+img/seefops-login-bg.svg
+
+Original artwork drawn for SEEF Systems. No third-party font, icon set or
+stock image is embedded: the wordmark uses the viewer's system font stack and
+the lifting hook is a plain SVG path.
+
+The mark and the name "SEEF Ops" are brand assets of SEEF Systems. Dolibarr
+itself is copyright its own authors and keeps its own logo; replacing it is
+done through configuration constants only, never by editing core files.
+
+================================================================================
+Everything else in this module
+================================================================================
+
+All PHP, SQL, CSS and language files under htdocs/custom/seefops are original
+work by SEEF Systems and are not part of the Dolibarr core.
+
+The brand layer css/seefops-brand.css.php is loaded on every page through the
+module CSS hook. It only changes appearance (colours, spacing, borders and
+typography) and never removes a Dolibarr feature.
+
+This module runs on the Dolibarr platform, which is licensed to you under the
+GNU General Public License version 3. See the COPYING file in the Dolibarr
+directory root.

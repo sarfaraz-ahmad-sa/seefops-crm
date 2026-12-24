@@ -1,0 +1,1644 @@
+/* Copyright (C) 2026 SEEF Systems. All rights reserved.
+ * This file is part of SEEF Ops, a module for Dolibarr ERP & CRM.
+ * SEEF Ops is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. SEEF Ops is distributed in the hope that
+ * it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details: <https://www.gnu.org/licenses/>.
+   SEEF Ops Lead Engine - screen styling.
+
+   Every rule here is scoped to a .seefops-* class, so nothing outside this
+   module can be affected. The tokens (--sf-*) come from the brand layer
+   css/seefops-brand.css.php, which is loaded application wide before this file.
+   The fallbacks inside var(...) keep the screens readable if the brand layer is
+   switched off.
+
+   The look follows the same language as the brand layer: flat white surfaces,
+   hairline borders, small radii, muted labels, near black primary actions. */
+
+/* ---------------------------------------------------------------------------
+   Page shell
+   --------------------------------------------------------------------------- */
+
+.seefops-page {
+	--sfx-surface: var(--sf-surface, #fff);
+	--sfx-muted: var(--sf-surface-muted, #FAFAFA);
+	--sfx-inset: var(--sf-surface-inset, #F4F4F5);
+	--sfx-line: var(--sf-line, rgba(9, 9, 11, .10));
+	--sfx-line-strong: var(--sf-line-strong, rgba(9, 9, 11, .18));
+	--sfx-text: var(--sf-text, #09090B);
+	--sfx-text-soft: var(--sf-text-soft, #52525B);
+	--sfx-text-muted: var(--sf-text-muted, #71717A);
+	--sfx-text-faint: var(--sf-text-faint, #A1A1AA);
+	--sfx-primary: var(--sf-primary, #18181B);
+	--sfx-primary-fg: var(--sf-primary-fg, #fff);
+	--sfx-accent: var(--sf-accent-500, #18181B);
+	--sfx-accent-soft: var(--sf-accent-soft, #F4F4F5);
+	--sfx-ring: var(--sf-accent-ring, rgba(24, 24, 27, .12));
+	--sfx-link: var(--sf-link, #2B7FFF);
+	--sfx-r-xs: var(--sf-r-xs, 4px);
+	--sfx-r-sm: var(--sf-r-sm, 6px);
+	--sfx-r: var(--sf-r, 8px);
+	--sfx-r-lg: var(--sf-r-lg, 12px);
+	--sfx-control-r: var(--sf-control-r, 7px);
+	--sfx-sh-xs: var(--sf-sh-xs, 0 1px 2px rgba(9, 9, 11, .05));
+	--sfx-sh-sm: var(--sf-sh-sm, 0 1px 3px rgba(9, 9, 11, .08));
+	--sfx-sh-md: var(--sf-sh-md, 0 4px 12px rgba(9, 9, 11, .08));
+	--sfx-green: var(--sf-green, #16A34A);
+	--sfx-green-soft: var(--sf-green-soft, #F0FDF4);
+	--sfx-green-line: var(--sf-green-line, rgba(22, 163, 74, .28));
+	--sfx-red: var(--sf-red, #DC2626);
+	--sfx-red-soft: var(--sf-red-soft, #FEF2F2);
+	--sfx-red-line: var(--sf-red-line, rgba(220, 38, 38, .28));
+	--sfx-amber: var(--sf-amber, #D97706);
+	--sfx-amber-soft: var(--sf-amber-soft, #FFFBEB);
+	--sfx-amber-line: var(--sf-amber-line, rgba(217, 119, 6, .28));
+	--sfx-blue: var(--sf-blue, #2563EB);
+	--sfx-blue-soft: var(--sf-blue-soft, #EFF6FF);
+	--sfx-blue-line: var(--sf-blue-line, rgba(37, 99, 235, .28));
+	--sfx-violet: var(--sf-violet, #7C3AED);
+	--sfx-violet-soft: var(--sf-violet-soft, #F5F3FF);
+	--sfx-violet-line: var(--sf-violet-line, rgba(124, 58, 237, .28));
+	--sfx-t: var(--sf-t, .15s cubic-bezier(.4, 0, .2, 1));
+}
+
+/* ---------------------------------------------------------------------------
+   Page header - a quiet title block with a hairline underneath.
+   --------------------------------------------------------------------------- */
+
+.seefops-pagehead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	padding: 0 0 16px 0;
+	margin-bottom: 20px;
+	border-bottom: 1px solid var(--sfx-line);
+	background: transparent;
+}
+
+.seefops-pagehead-mark {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--sfx-r);
+	background: var(--sfx-primary);
+	color: var(--sfx-primary-fg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: var(--sfx-sh-xs);
+}
+
+.seefops-pagehead-mark svg,
+.seefops-pagehead-mark img { width: 24px; height: 24px; display: block; }
+
+.seefops-pagehead-text { flex: 1 1 260px; min-width: 200px; }
+
+.seefops-pagehead-title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 500;
+	letter-spacing: -.011em;
+	color: var(--sfx-text);
+	line-height: 1.3;
+}
+
+.seefops-pagehead-sub {
+	margin: 3px 0 0 0;
+	font-size: 13px;
+	color: var(--sfx-text-muted);
+	line-height: 1.45;
+}
+
+.seefops-pagehead-crumb {
+	margin: 0 0 6px 0;
+	font-size: 12px;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--sfx-text-muted);
+	font-weight: 400;
+}
+
+.seefops-pagehead-crumb a { color: var(--sfx-text-muted); }
+.seefops-pagehead-crumb a:hover { color: var(--sfx-text); }
+.seefops-pagehead-crumb span[aria-hidden] { color: var(--sfx-text-faint); margin: 0 2px; }
+
+.seefops-pagehead-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-left: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Tabs - segmented control, active item is a raised white pill.
+   --------------------------------------------------------------------------- */
+
+.seefops-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 3px;
+	background: var(--sfx-inset);
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	margin-bottom: 18px;
+}
+
+.seefops-tabs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 14px;
+	border-radius: var(--sfx-r-sm);
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--sfx-text-soft);
+	text-decoration: none;
+	transition: background var(--sfx-t), color var(--sfx-t), box-shadow var(--sfx-t);
+	white-space: nowrap;
+}
+
+.seefops-tabs a:hover {
+	background: rgba(255, 255, 255, .7);
+	color: var(--sfx-text);
+	text-decoration: none;
+}
+
+.seefops-tabs a.is-on {
+	background: var(--sfx-surface);
+	color: var(--sfx-text);
+	box-shadow: var(--sfx-sh-xs);
+	font-weight: 600;
+}
+
+.seefops-tabs .seefops-tab-count {
+	font-size: 11.5px;
+	background: var(--sfx-inset);
+	color: var(--sfx-text-soft);
+	border-radius: var(--sfx-r-xs);
+	padding: 1px 6px;
+	font-weight: 600;
+}
+
+.seefops-tabs a.is-on .seefops-tab-count {
+	background: var(--sfx-inset);
+	color: var(--sfx-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Toolbar / filter bar
+   --------------------------------------------------------------------------- */
+
+.seefops-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	background: var(--sfx-surface);
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	padding: 14px 16px;
+	margin-bottom: 16px;
+	box-shadow: var(--sfx-sh-xs);
+}
+
+.seefops-toolbar.is-sticky {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	box-shadow: var(--sfx-sh-sm);
+}
+
+.seefops-toolbar .seefops-field { margin: 0; }
+
+.seefops-toolbar-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-left: auto;
+}
+
+.seefops-toolbar-sep {
+	width: 1px;
+	align-self: stretch;
+	background: var(--sfx-line);
+	margin: 0 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Fields
+   --------------------------------------------------------------------------- */
+
+.seefops-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.seefops-field > label,
+.seefops-field-label {
+	font-size: 12.5px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--sfx-text-soft);
+}
+
+.seefops-field .seefops-help {
+	font-size: 12px;
+	color: var(--sfx-text-muted);
+	line-height: 1.4;
+}
+
+.seefops-field .seefops-required { color: var(--sfx-red); }
+
+.seefops-field input.flat,
+.seefops-field select.flat,
+.seefops-field textarea.flat {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+
+.seefops-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 6px 13px;
+	border-radius: var(--sfx-control-r);
+	border: 1px solid var(--sfx-line-strong);
+	background: var(--sfx-surface);
+	color: var(--sfx-text) !important;
+	font-family: inherit;
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.35;
+	text-decoration: none;
+	cursor: pointer;
+	box-shadow: var(--sfx-sh-xs);
+	transition: background var(--sfx-t), border-color var(--sfx-t), color var(--sfx-t);
+	white-space: nowrap;
+}
+
+.seefops-btn:hover {
+	background: var(--sfx-inset);
+	border-color: var(--sfx-line-strong);
+	text-decoration: none;
+}
+
+.seefops-btn.is-primary {
+	background: var(--sfx-primary);
+	border-color: var(--sfx-primary);
+	color: var(--sfx-primary-fg) !important;
+	font-weight: 550;
+}
+
+.seefops-btn.is-primary:hover {
+	background: var(--sf-primary-hover, #27272A);
+	border-color: var(--sf-primary-hover, #27272A);
+}
+
+.seefops-btn.is-ghost {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--sfx-text-soft) !important;
+}
+
+.seefops-btn.is-ghost:hover { background: var(--sfx-inset); color: var(--sfx-text) !important; }
+
+.seefops-btn.is-danger {
+	border-color: var(--sfx-red-line);
+	color: var(--sfx-red) !important;
+}
+
+.seefops-btn.is-danger:hover {
+	background: var(--sfx-red-soft);
+	border-color: var(--sfx-red);
+}
+
+.seefops-btn.is-sm { padding: 4px 10px; font-size: 12.5px; border-radius: var(--sfx-r-sm); }
+
+.seefops-btn:disabled,
+.seefops-btn.is-disabled {
+	opacity: .5;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
+   KPI cards
+   --------------------------------------------------------------------------- */
+
+.seefops-card-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.seefops-kpi {
+	position: relative;
+	flex: 1 1 190px;
+	min-width: 170px;
+	background: var(--sfx-surface);
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	padding: 16px 18px;
+	box-shadow: var(--sfx-sh-xs);
+	transition: box-shadow var(--sfx-t), border-color var(--sfx-t);
+}
+
+.seefops-kpi:hover {
+	box-shadow: var(--sfx-sh-sm);
+	border-color: var(--sfx-line-strong);
+}
+
+.seefops-kpi-label {
+	font-size: 13px;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--sfx-text-muted);
+	display: block;
+	margin-bottom: 6px;
+}
+
+.seefops-kpi-value {
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -.02em;
+	color: var(--sfx-text);
+	display: block;
+	font-variant-numeric: tabular-nums;
+}
+
+.seefops-kpi-hint {
+	font-size: 12px;
+	color: var(--sfx-text-muted);
+	display: block;
+	margin-top: 5px;
+	line-height: 1.4;
+}
+
+.seefops-kpi-delta {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 12px;
+	font-weight: 500;
+	padding: 1px 7px;
+	border-radius: var(--sfx-r-xs);
+	margin-top: 7px;
+}
+
+.seefops-kpi-delta.is-up { background: var(--sfx-green-soft); color: var(--sfx-green); }
+.seefops-kpi-delta.is-down { background: var(--sfx-red-soft); color: var(--sfx-red); }
+.seefops-kpi-delta.is-flat { background: var(--sfx-inset); color: var(--sfx-text-muted); }
+
+/* Tone is carried by a small dot, not by a coloured bar. */
+.seefops-kpi.is-good .seefops-kpi-label:before,
+.seefops-kpi.is-warn .seefops-kpi-label:before,
+.seefops-kpi.is-bad .seefops-kpi-label:before,
+.seefops-kpi.is-info .seefops-kpi-label:before {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	margin-right: 7px;
+	vertical-align: 1px;
+}
+
+.seefops-kpi.is-good .seefops-kpi-label:before { background: var(--sfx-green); }
+.seefops-kpi.is-warn .seefops-kpi-label:before { background: var(--sfx-amber); }
+.seefops-kpi.is-bad .seefops-kpi-label:before { background: var(--sfx-red); }
+.seefops-kpi.is-info .seefops-kpi-label:before { background: var(--sfx-blue); }
+
+/* ---------------------------------------------------------------------------
+   Stage strip
+   --------------------------------------------------------------------------- */
+
+.seefops-pipeline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.seefops-stage {
+	position: relative;
+	flex: 1 1 132px;
+	min-width: 120px;
+	background: var(--sfx-surface);
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	padding: 12px 14px;
+	text-align: left;
+	text-decoration: none;
+	color: var(--sfx-text);
+	box-shadow: var(--sfx-sh-xs);
+	transition: border-color var(--sfx-t), box-shadow var(--sfx-t);
+}
+
+.seefops-stage:hover {
+	border-color: var(--sfx-line-strong);
+	box-shadow: var(--sfx-sh-sm);
+	text-decoration: none;
+}
+
+.seefops-stage.is-active {
+	border-color: var(--sfx-primary);
+	box-shadow: 0 0 0 1px var(--sfx-primary), var(--sfx-sh-xs);
+}
+
+.seefops-stage-count {
+	display: block;
+	font-size: 21px;
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.seefops-stage-label {
+	font-size: 12.5px;
+	color: var(--sfx-text-muted);
+	display: block;
+	margin-top: 3px;
+}
+
+.seefops-stage-value {
+	font-size: 12px;
+	color: var(--sfx-text-faint);
+	display: block;
+	margin-top: 5px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Panels and cards
+   --------------------------------------------------------------------------- */
+
+.seefops-panel {
+	background: var(--sfx-surface);
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	padding: 18px 20px;
+	margin-bottom: 20px;
+	box-shadow: var(--sfx-sh-xs);
+}
+
+.seefops-panel-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: 600;
+	font-size: 14.5px;
+	margin: 0 0 14px 0;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--sfx-line);
+	color: var(--sfx-text);
+}
+
+.seefops-panel-head .seefops-panel-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	font-weight: 400;
+	font-size: 13px;
+	color: var(--sfx-text-muted);
+}
+
+.seefops-panel.is-flush { padding: 0; overflow: hidden; }
+.seefops-panel.is-flush .seefops-panel-head { margin: 0; padding: 14px 20px; }
+.seefops-panel.is-flush .seefops-panel-body { padding: 0 20px 16px 20px; }
+
+.seefops-panel.is-accent { border-top: 2px solid var(--sfx-primary); }
+.seefops-panel.is-quiet { background: var(--sfx-muted); box-shadow: none; }
+
+/* ---------------------------------------------------------------------------
+   Tables
+   --------------------------------------------------------------------------- */
+
+.seefops-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.seefops-table td,
+.seefops-table th {
+	vertical-align: middle;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--sfx-line);
+	font-size: 13.5px;
+}
+
+.seefops-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: var(--sfx-muted);
+	color: var(--sfx-text-muted);
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	font-weight: 600;
+	text-align: left;
+	border-bottom: 1px solid var(--sfx-line);
+	white-space: nowrap;
+}
+
+.seefops-table thead th a { color: var(--sfx-text-soft); }
+.seefops-table thead th a:hover { color: var(--sfx-text); }
+
+.seefops-table tbody tr { transition: background var(--sfx-t); }
+.seefops-table tbody tr:hover td { background: var(--sfx-muted); }
+.seefops-table tbody tr:last-child td { border-bottom: 0; }
+
+.seefops-table.is-compact td,
+.seefops-table.is-compact th { padding: 6px 9px; }
+
+.seefops-table .is-num,
+.seefops-table td.is-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.seefops-table .is-mid { text-align: center; }
+
+.seefops-table .seefops-row-title {
+	font-weight: 550;
+	color: var(--sfx-text);
+}
+
+.seefops-table .seefops-row-sub {
+	display: block;
+	font-size: 12px;
+	color: var(--sfx-text-muted);
+}
+
+.seefops-table-wrap {
+	overflow-x: auto;
+	border-radius: var(--sfx-r-sm);
+}
+
+.seefops-actions { white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------
+   Badges, chips
+   --------------------------------------------------------------------------- */
+
+.seefops-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 9px;
+	border-radius: var(--sfx-r-xs);
+	font-size: 11.5px;
+	font-weight: 550;
+	line-height: 1.7;
+	background: var(--sfx-inset);
+	color: var(--sfx-text-soft);
+	border: 1px solid var(--sfx-line);
+	white-space: nowrap;
+}
+
+.seefops-badge-won { background: var(--sfx-green-soft); color: var(--sfx-green); border-color: var(--sfx-green-line); }
+.seefops-badge-junk { background: var(--sfx-red-soft); color: var(--sfx-red); border-color: var(--sfx-red-line); }
+.seefops-badge-dead { background: var(--sfx-inset); color: var(--sfx-text-muted); border-color: var(--sfx-line); }
+.seefops-badge-dup { background: var(--sfx-amber-soft); color: var(--sfx-amber); border-color: var(--sfx-amber-line); }
+.seefops-badge-stale { background: var(--sfx-amber-soft); color: var(--sfx-amber); border-color: var(--sfx-amber-line); }
+.seefops-badge-new { background: var(--sfx-blue-soft); color: var(--sfx-blue); border-color: var(--sfx-blue-line); }
+.seefops-badge-info { background: var(--sfx-blue-soft); color: var(--sfx-blue); border-color: var(--sfx-blue-line); }
+.seefops-badge-ok { background: var(--sfx-green-soft); color: var(--sfx-green); border-color: var(--sfx-green-line); }
+.seefops-badge-warn { background: var(--sfx-amber-soft); color: var(--sfx-amber); border-color: var(--sfx-amber-line); }
+.seefops-badge-danger { background: var(--sfx-red-soft); color: var(--sfx-red); border-color: var(--sfx-red-line); }
+.seefops-badge-muted { background: var(--sfx-inset); color: var(--sfx-text-muted); }
+.seefops-badge-accent { background: var(--sfx-violet-soft); color: var(--sfx-violet); border-color: var(--sfx-violet-line); }
+
+.seefops-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 11px;
+	border: 1px solid var(--sfx-line-strong);
+	border-radius: var(--sfx-control-r);
+	font-size: 13px;
+	line-height: 1.5;
+	text-decoration: none;
+	color: var(--sfx-text-soft);
+	background: var(--sfx-surface);
+	transition: background var(--sfx-t), color var(--sfx-t), border-color var(--sfx-t);
+}
+
+.seefops-chip:hover {
+	background: var(--sfx-inset);
+	border-color: var(--sfx-line-strong);
+	color: var(--sfx-text);
+	text-decoration: none;
+}
+
+.seefops-chip.is-on {
+	background: var(--sfx-primary);
+	border-color: var(--sfx-primary);
+	color: var(--sfx-primary-fg);
+	font-weight: 550;
+}
+
+.seefops-chip.is-on:hover { background: var(--sf-primary-hover, #27272A); color: var(--sfx-primary-fg); }
+.seefops-chip-sep { opacity: .35; margin: 0 4px; }
+
+/* ---------------------------------------------------------------------------
+   Bars and progress
+   --------------------------------------------------------------------------- */
+
+.seefops-bar {
+	background: var(--sfx-inset);
+	height: 8px;
+	border-radius: var(--sfx-r-xs);
+	min-width: 60px;
+	overflow: hidden;
+	border: 0;
+}
+
+.seefops-bar-fill {
+	background: var(--sfx-primary);
+	height: 100%;
+	border-radius: var(--sfx-r-xs);
+	transition: width .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.seefops-bar-fill.is-good { background: var(--sfx-green); }
+.seefops-bar-fill.is-warn { background: var(--sfx-amber); }
+.seefops-bar-fill.is-bad { background: var(--sfx-red); }
+.seefops-bar-fill.is-accent { background: var(--sfx-accent); }
+
+.seefops-target-line {
+	margin: 12px 0 10px 0;
+	font-size: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: baseline;
+	color: var(--sfx-text-soft);
+}
+
+.seefops-target-line strong {
+	font-size: 22px;
+	font-weight: 500;
+	letter-spacing: -.02em;
+	color: var(--sfx-text);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Charts
+   --------------------------------------------------------------------------- */
+
+.seefops-chart-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: stretch;
+}
+
+.seefops-chart-grid > .seefops-panel {
+	flex: 1 1 420px;
+	min-width: 320px;
+	margin-bottom: 20px;
+}
+
+.seefops-chart pre.mermaid {
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	text-align: center;
+	overflow-x: auto;
+}
+
+.seefops-chart svg { max-width: 100%; }
+.seefops-chart .mermaid .nodeLabel,
+.seefops-chart .mermaid .edgeLabel,
+.seefops-chart .mermaid text { font-size: 11px; }
+
+/* ---------------------------------------------------------------------------
+   Alerts and callouts
+   --------------------------------------------------------------------------- */
+
+.seefops-alerts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.seefops-alert {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 1 1 190px;
+	padding: 12px 14px;
+	border: 1px solid var(--sfx-line);
+	border-radius: var(--sfx-r);
+	text-decoration: none;
+	color: var(--sfx-text);
+	background: var(--sfx-surface);
+	transition: border-color var(--sfx-t), background var(--sfx-t);
+}
+
+.seefops-alert:hover {
+	border-color: var(--sfx-line-strong);
+	background: var(--sfx-muted);
+	text-decoration: none;
+}
+
+.seefops-alert-value {
+	min-width: 30px;
+	text-align: left;
+	font-weight: 550;
+	font-size: 18px;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.seefops-alert-label { font-size: 13px; color: var(--sfx-text-muted); }
+
+.seefops-alert.is-bad .seefops-alert-value { color: var(--sfx-red); }
+.seefops-alert.is-warn .seefops-alert-value { color: var(--sfx-amber); }
+.seefops-alert.is-good .seefops-alert-value { color: var(--sfx-green); }
+
+.seefops-callout {
+	display: flex;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: var(--sfx-r);
+	border: 1px solid var(--sfx-blue-line);
+	background: var(--sfx-blue-soft);
+	font-size: 13px;
+	line-height: 1.55;
+	margin-bottom: 16px;
+	color: var(--sfx-text);
+}
+
+.seefops-callout.is-warn { border-color: var(--sfx-amber-line); background: var(--sfx-amber-soft); }
+.seefops-callout.is-danger { border-color: var(--sfx-red-line); background: var(--sfx-red-soft); }
+.seefops-callout.is-good { border-color: var(--sfx-green-line); background: var(--sfx-green-soft); }
+.seefops-callout-icon { flex: 0 0 auto; font-size: 15px; line-height: 1.4; }
+
+/* ---------------------------------------------------------------------------
+   Empty states
+   --------------------------------------------------------------------------- */
+
+.seefops-empty {
+	text-align: center;
+	padding: 44px 20px;
+	border: 1px dashed var(--sfx-line-strong);
+	border-radius: var(--sfx-r);
+	background: var(--sfx-surface);
+	color: var(--sfx-text-muted);
+}
+
+.seefops-empty-mark {
+	width: 44px;
+	height: 44px;
+	margin: 0 auto 14px auto;
+	border-radius: var(--sfx-r);
+	background: var(--sfx-inset);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	color: var(--sfx-text-faint);
+}
+
+.seefops-empty-title {
+	font-weight: 550;
+	color: var(--sfx-text);
+	font-size: 14.5px;
+	margin-bottom: 5px;
+}
+
+.seefops-empty-text {
+	font-size: 13px;
+	max-width: 460px;
+	margin: 0 auto 16px auto;
+	line-height: 1.55;
+}
+
+.seefops-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* ---------------------------------------------------------------------------
+   Layout helpers
+   --------------------------------------------------------------------------- */
+
+.seefops-split {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+}
+
+.seefops-split > .seefops-split-main { flex: 1 1 520px; min-width: 300px; }
+.seefops-split > .seefops-split-side { flex: 0 1 330px; min-width: 260px; }
+
+.seefops-quiet { color: var(--sfx-text-muted); font-size: 13px; }
+.seefops-note { font-size: 13px; color: var(--sfx-text-muted); line-height: 1.55; }
+.seefops-nowrap { white-space: nowrap; }
+.seefops-num { font-variant-numeric: tabular-nums; }
+
+.seefops-inline-form {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.seefops-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	font-size: 13px;
+	color: var(--sfx-text-muted);
+	margin-bottom: 16px;
+}
+
+.seefops-meta b { color: var(--sfx-text); font-weight: 550; }
+
+.seefops-footnote {
+	margin-top: 28px;
+	padding-top: 14px;
+	border-top: 1px solid var(--sfx-line);
+	font-size: 12px;
+	color: var(--sfx-text-muted);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	align-items: center;
+}
+
+.seefops-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--sfx-inset);
+	color: var(--sfx-text-soft);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: .02em;
+	flex: 0 0 auto;
+	border: 1px solid var(--sfx-line);
+}
+
+.seefops-person {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Timeline (lead activity history)
+   --------------------------------------------------------------------------- */
+
+.seefops-timeline {
+	position: relative;
+	margin: 0;
+	padding: 4px 0 4px 20px;
+	list-style: none;
+}
+
+.seefops-timeline:before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 8px;
+	bottom: 8px;
+	width: 1px;
+	background: var(--sfx-line);
+}
+
+.seefops-timeline > li {
+	position: relative;
+	padding: 0 0 16px 0;
+}
+
+.seefops-timeline > li:before {
+	content: "";
+	position: absolute;
+	left: -20px;
+	top: 5px;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--sfx-surface);
+	border: 1.5px solid var(--sfx-line-strong);
+}
+
+.seefops-timeline > li:last-child { padding-bottom: 0; }
+
+.seefops-timeline-when {
+	font-size: 12px;
+	color: var(--sfx-text-muted);
+	display: block;
+	margin-bottom: 2px;
+}
+
+.seefops-timeline-what { font-size: 13.5px; line-height: 1.55; }
+
+/* ---------------------------------------------------------------------------
+   Loading feedback
+   --------------------------------------------------------------------------- */
+
+.seefops-spinner {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--sfx-line-strong);
+	border-top-color: var(--sfx-primary);
+	border-radius: 50%;
+	animation: seefops-spin .7s linear infinite;
+	vertical-align: -2px;
+}
+
+@keyframes seefops-spin { to { transform: rotate(360deg); } }
+
+.seefops-btn.is-loading { pointer-events: none; opacity: .7; }
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+	.seefops-split > .seefops-split-side { flex: 1 1 100%; }
+}
+
+@media (max-width: 900px) {
+	.seefops-kpi { flex: 1 1 calc(50% - 16px); min-width: 150px; }
+	.seefops-stage { flex: 1 1 45%; }
+	.seefops-pagehead { padding-bottom: 14px; margin-bottom: 16px; }
+	.seefops-pagehead-actions { margin-left: 0; width: 100%; }
+	.seefops-toolbar { gap: 10px; }
+	.seefops-toolbar-actions { margin-left: 0; width: 100%; }
+
+	/* Wide data tables scroll inside their card instead of pushing the whole
+	   page sideways. */
+	.seefops-page { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.seefops-panel,
+	.seefops-chart { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.seefops-table:not(.is-stack) { min-width: 520px; }
+	.seefops-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+@media (max-width: 640px) {
+	.seefops-kpi { flex: 1 1 100%; }
+	.seefops-stage { flex: 1 1 100%; }
+	.seefops-pagehead-title { font-size: 18px; }
+	.seefops-panel { padding: 14px; }
+	.seefops-tabs { display: flex; width: 100%; border-radius: var(--sfx-r); }
+	.seefops-tabs a { flex: 1 1 auto; justify-content: center; }
+
+	/* Charts and cards must be free to shrink to the phone width. */
+	.seefops-chart-grid > .seefops-panel { min-width: 0; flex: 1 1 100%; }
+	.seefops-split > .seefops-split-main,
+	.seefops-split > .seefops-split-side { min-width: 0; flex: 1 1 100%; }
+
+	/* Tables become stacked cards so the data stays readable on a phone. */
+	.seefops-table.is-stack { min-width: 0; }
+	.seefops-table.is-stack thead { display: none; }
+	.seefops-table.is-stack tbody tr {
+		display: block;
+		border: 1px solid var(--sfx-line);
+		border-radius: var(--sfx-r);
+		margin-bottom: 10px;
+		background: var(--sfx-surface);
+		padding: 6px 4px;
+		box-shadow: var(--sfx-sh-xs);
+	}
+	.seefops-table.is-stack tbody td {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		border-bottom: 1px solid var(--sfx-line);
+		text-align: right;
+		padding: 7px 10px;
+	}
+	.seefops-table.is-stack tbody td:last-child { border-bottom: 0; }
+	.seefops-table.is-stack tbody td:before {
+		content: attr(data-label);
+		font-size: 11.5px;
+		text-transform: uppercase;
+		letter-spacing: .05em;
+		font-weight: 600;
+		color: var(--sfx-text-muted);
+		text-align: left;
+		flex: 0 0 auto;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Dark mode
+   --------------------------------------------------------------------------- */
+
+body.dol-dark-mode .seefops-chart .mermaid svg text,
+body.dol-dark-mode .seefops-chart .mermaid svg tspan { fill: #E4E4E7 !important; }
+body.dol-dark-mode .seefops-chart .mermaid .edgeLabel rect { fill: #18181B !important; }
+body.dol-dark-mode .seefops-tabs a:hover { background: rgba(255, 255, 255, .06); }
+body.dol-dark-mode .seefops-tabs a.is-on { background: #26262B; }
+body.dol-dark-mode .seefops-pagehead-mark { background: #FAFAFA; }
+body.dol-dark-mode .seefops-pagehead-mark svg path { fill: #18181B !important; }
+body.dol-dark-mode .seefops-empty-mark { background: #1F1F23; }
+
+/* ---------------------------------------------------------------------------
+   Print
+   --------------------------------------------------------------------------- */
+
+@media print {
+	.seefops-pagehead {
+		background: none !important;
+		border-bottom: 2px solid #000;
+		margin-bottom: 12px;
+		padding-bottom: 8px;
+	}
+	.seefops-pagehead-mark { display: none; }
+	.seefops-pagehead-actions,
+	.seefops-toolbar,
+	.seefops-tabs { display: none !important; }
+	.seefops-panel,
+	.seefops-kpi { box-shadow: none; border-color: #999; break-inside: avoid; }
+	.seefops-table thead th { background: #eee !important; color: #000 !important; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   SEEF Ops icon system
+   One grid (20x20), one stroke weight, one colour (currentColor) everywhere.
+   Shapes follow the same rules as the Shopify Polaris icons: no fills, no
+   colour of their own, optically aligned to the text they sit next to.
+   --------------------------------------------------------------------------- */
+
+.seefops-icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	vertical-align: -.22em;
+	overflow: visible;
+}
+
+/* Context sizes */
+.seefops-badge .seefops-icon { width: 13px; height: 13px; vertical-align: -.16em; }
+.seefops-tabs .seefops-icon { width: 15px; height: 15px; }
+.seefops-callout-icon { display: inline-flex; align-items: center; color: inherit; }
+.seefops-callout-icon .seefops-icon { width: 18px; height: 18px; }
+.seefops-empty-mark .seefops-icon { width: 22px; height: 22px; }
+
+/* KPI cards: small calm chip in the top right corner */
+.seefops-kpi-icon {
+	position: absolute;
+	top: 13px;
+	right: 13px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--sfx-inset);
+	color: var(--sfx-text-faint);
+	transition: color var(--sfx-t), background var(--sfx-t);
+}
+
+.seefops-kpi:hover .seefops-kpi-icon { color: var(--sfx-text-soft); background: var(--sfx-surface); }
+.seefops-kpi-icon .seefops-icon { width: 17px; height: 17px; }
+.seefops-kpi > .seefops-kpi-label { max-width: calc(100% - 38px); }
+.seefops-kpi .seefops-kpi-delta + .seefops-kpi-hint { padding-right: 0; }
+
+/* Tone tint for the KPI chip, matching the dot indicator of the label */
+.seefops-kpi.is-good .seefops-kpi-icon { color: var(--sfx-green); background: var(--sfx-green-soft); }
+.seefops-kpi.is-warn .seefops-kpi-icon { color: var(--sfx-amber); background: var(--sfx-amber-soft); }
+.seefops-kpi.is-bad .seefops-kpi-icon { color: var(--sfx-red); background: var(--sfx-red-soft); }
+.seefops-kpi.is-info .seefops-kpi-icon { color: var(--sfx-blue); background: var(--sfx-blue-soft); }
+
+/* Page header: screens that name an icon get a calm chip instead of the dark brand block */
+.seefops-pagehead-mark.is-icon {
+	background: var(--sfx-inset);
+	color: var(--sfx-text-soft);
+	border: 1px solid var(--sfx-line);
+	box-shadow: none;
+}
+
+.seefops-pagehead-mark.is-icon .seefops-icon { width: 22px; height: 22px; }
+
+/* Dolibarr menu entries contributed by this module */
+.seefops-menu-ico {
+	vertical-align: -3px;
+	margin-right: 7px;
+	opacity: .8;
+	transition: opacity var(--sfx-t);
+}
+
+.vmenu a:hover .seefops-menu-ico,
+.vmenu a.active .seefops-menu-ico,
+#id-top a:hover .seefops-menu-ico,
+.tmenu:hover .seefops-menu-ico { opacity: 1; }
+
+/* ---------------------------------------------------------------------------
+   Icons for the standard Dolibarr action links
+   The links are plain text, so the glyph is masked in through CSS. Only the
+   three links whose meaning is fixed get one - a generic "butAction" can be
+   anything.
+   --------------------------------------------------------------------------- */
+
+a.butActionNew:before,
+a.butActionDelete:before,
+a.butActionRefused:before {
+	content: '';
+	flex: 0 0 auto;
+	width: 15px;
+	height: 15px;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 15px 15px;
+	mask-size: 15px 15px;
+}
+
+a.butActionNew:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204.5v11M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204.5v11M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+}
+
+a.butActionDelete:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%206.5h11M8.5%206.5v-2h3v2%22%2F%3E%3Cpath%20d%3D%22M6.6%206.5l.7%209.2a1%201%200%200%200%201%20.9h3.4a1%201%200%200%200%201-.9l.7-9.2%22%2F%3E%3Cpath%20d%3D%22M8.7%209.5v4.4M11.3%209.5v4.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%206.5h11M8.5%206.5v-2h3v2%22%2F%3E%3Cpath%20d%3D%22M6.6%206.5l.7%209.2a1%201%200%200%200%201%20.9h3.4a1%201%200%200%200%201-.9l.7-9.2%22%2F%3E%3Cpath%20d%3D%22M8.7%209.5v4.4M11.3%209.5v4.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+a.butActionRefused:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.6%22%20y%3D%228.6%22%20width%3D%2210.8%22%20height%3D%227.4%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6.9%208.6V6.7a3.1%203.1%200%200%201%206.2%200v1.9%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.6%22%20y%3D%228.6%22%20width%3D%2210.8%22%20height%3D%227.4%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M6.9%208.6V6.7a3.1%203.1%200%200%201%206.2%200v1.9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Dark mode: masks follow the text colour, only the chips need a new tone */
+body.dol-dark-mode .seefops-kpi-icon { background: #1F1F23; color: #A1A1AA; }
+body.dol-dark-mode .seefops-pagehead-mark.is-icon { background: #1F1F23; border-color: #2E2E33; color: #A1A1AA; }
+
+
+/* ---------------------------------------------------------------------------
+   Status chips: the same glyph language as the rest of the module, applied to
+   the chips the pages print directly (they never call the PHP helper).
+   --------------------------------------------------------------------------- */
+
+.seefops-badge:before {
+	content: '';
+	flex: 0 0 auto;
+	width: 11px;
+	height: 11px;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 11px 11px;
+	mask-size: 11px 11px;
+}
+
+.seefops-badge-won:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.2%2010.3%209.2%2012.3l3.7-4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.2%2010.3%209.2%2012.3l3.7-4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-junk:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.9%207.9l4.2%204.2M12.1%207.9l-4.2%204.2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.9%207.9l4.2%204.2M12.1%207.9l-4.2%204.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-dead:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-new:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.6%203.6l1.5%203.7%203.7%201.5-3.7%201.5-1.5%203.7-1.5-3.7L4.4%208.8l3.7-1.5z%22%2F%3E%3Cpath%20d%3D%22M15.3%2013.4l.7%201.6%201.6.7-1.6.7-.7%201.6-.7-1.6-1.6-.7%201.6-.7z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.6%203.6l1.5%203.7%203.7%201.5-3.7%201.5-1.5%203.7-1.5-3.7L4.4%208.8l3.7-1.5z%22%2F%3E%3Cpath%20d%3D%22M15.3%2013.4l.7%201.6%201.6.7-1.6.7-.7%201.6-.7-1.6-1.6-.7%201.6-.7z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-dup:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227.5%22%20y%3D%227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12.5%207.5V5.5a2%202%200%200%200-2-2h-5a2%202%200%200%200-2%202v5a2%202%200%200%200%202%202h2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227.5%22%20y%3D%227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12.5%207.5V5.5a2%202%200%200%200-2-2h-5a2%202%200%200%200-2%202v5a2%202%200%200%200%202%202h2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-stale:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.6%2016.8%2015.8H3.2z%22%2F%3E%3Cpath%20d%3D%22M10%208.4v3.2%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2213.8%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.6%2016.8%2015.8H3.2z%22%2F%3E%3Cpath%20d%3D%22M10%208.4v3.2%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2213.8%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-ok:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.2%2010.3%209.2%2012.3l3.7-4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.2%2010.3%209.2%2012.3l3.7-4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-warn:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.6%2016.8%2015.8H3.2z%22%2F%3E%3Cpath%20d%3D%22M10%208.4v3.2%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2213.8%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.6%2016.8%2015.8H3.2z%22%2F%3E%3Cpath%20d%3D%22M10%208.4v3.2%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2213.8%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-danger:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.9%207.9l4.2%204.2M12.1%207.9l-4.2%204.2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M7.9%207.9l4.2%204.2M12.1%207.9l-4.2%204.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-info:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M10%209.3v3.9%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%226.9%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M10%209.3v3.9%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%226.9%22%20r%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-accent:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.2%203.5%205.6%2011H9l-1%205.5L14.4%209H11z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.2%203.5%205.6%2011H9l-1%205.5L14.4%209H11z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.seefops-badge-muted:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%223.6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%223.6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Row selector in the pipeline tables - keep it in the same visual language */
+input.seefops-leadcheck {
+	accent-color: var(--sfx-primary);
+	width: 15px;
+	height: 15px;
+	margin: 0 7px 0 0;
+	vertical-align: -2px;
+	cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Icon slots for the Dolibarr menus
+   llx_menu.prefix is a varchar(255), so a menu entry cannot carry inline SVG.
+   It carries a two-token class instead and the shape is drawn with a CSS mask:
+   inherits the menu colour, no extra request, same geometry as the icon set.
+   --------------------------------------------------------------------------- */
+
+.sf-mi {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	vertical-align: -.2em;
+}
+
+.sf-mi:before {
+	content: '';
+	display: block;
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 18px 18px;
+	mask-size: 18px 18px;
+	opacity: .78;
+	transition: opacity var(--sfx-t);
+}
+
+a:hover .sf-mi:before,
+a.active .sf-mi:before,
+.tmenusel .sf-mi:before { opacity: 1; }
+
+.vmenu .sf-mi { margin-right: 7px; }
+
+.sf-mi-grid:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%2210.9%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%223.5%22%20y%3D%2210.9%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%2210.9%22%20y%3D%2210.9%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%2210.9%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%223.5%22%20y%3D%2210.9%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3Crect%20x%3D%2210.9%22%20y%3D%2210.9%22%20width%3D%225.6%22%20height%3D%225.6%22%20rx%3D%221.6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-dashboard:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%2212%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M6.8%2012.6l2.8-3%202.4%202%203.6-4.1%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%224%22%20width%3D%2213%22%20height%3D%2212%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M6.8%2012.6l2.8-3%202.4%202%203.6-4.1%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-funnel:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5h13l-5%206v5.3l-3-1.6v-3.7z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5h13l-5%206v5.3l-3-1.6v-3.7z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-clock:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M10%206.6V10l2.6%201.6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M10%206.6V10l2.6%201.6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-database:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.6%22%20rx%3D%225.5%22%20ry%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M4.5%205.6v8.8c0%201.2%202.5%202.2%205.5%202.2s5.5-1%205.5-2.2V5.6%22%2F%3E%3Cpath%20d%3D%22M4.5%2010.2c0%201.2%202.5%202.2%205.5%202.2s5.5-1%205.5-2.2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.6%22%20rx%3D%225.5%22%20ry%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M4.5%205.6v8.8c0%201.2%202.5%202.2%205.5%202.2s5.5-1%205.5-2.2V5.6%22%2F%3E%3Cpath%20d%3D%22M4.5%2010.2c0%201.2%202.5%202.2%205.5%202.2s5.5-1%205.5-2.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-copy:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227.5%22%20y%3D%227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12.5%207.5V5.5a2%202%200%200%200-2-2h-5a2%202%200%200%200-2%202v5a2%202%200%200%200%202%202h2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227.5%22%20y%3D%227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12.5%207.5V5.5a2%202%200%200%200-2-2h-5a2%202%200%200%200-2%202v5a2%202%200%200%200%202%202h2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-shuffle:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206H7l6%208h3%22%2F%3E%3Cpath%20d%3D%22M13.4%204.6%2016.4%206l-3%201.4%22%2F%3E%3Cpath%20d%3D%22M3.5%2014H7l1.7-2.2%22%2F%3E%3Cpath%20d%3D%22M13.4%2012.6%2016.4%2014l-3%201.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206H7l6%208h3%22%2F%3E%3Cpath%20d%3D%22M13.4%204.6%2016.4%206l-3%201.4%22%2F%3E%3Cpath%20d%3D%22M3.5%2014H7l1.7-2.2%22%2F%3E%3Cpath%20d%3D%22M13.4%2012.6%2016.4%2014l-3%201.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-tag:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5H9l7%207-4.5%204.5-7-7z%22%2F%3E%3Ccircle%20cx%3D%226.9%22%20cy%3D%227.9%22%20r%3D%221.1%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5H9l7%207-4.5%204.5-7-7z%22%2F%3E%3Ccircle%20cx%3D%226.9%22%20cy%3D%227.9%22%20r%3D%221.1%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-users:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227.6%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M3.5%2016.5c0-2.8%202-4.6%204.5-4.6s4.5%201.8%204.5%204.6%22%2F%3E%3Cpath%20d%3D%22M13.4%205.7a2.6%202.6%200%200%201%200%203.8%22%2F%3E%3Cpath%20d%3D%22M14.2%2012.6c1.5.7%202.3%202.1%202.3%203.9%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227.6%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M3.5%2016.5c0-2.8%202-4.6%204.5-4.6s4.5%201.8%204.5%204.6%22%2F%3E%3Cpath%20d%3D%22M13.4%205.7a2.6%202.6%200%200%201%200%203.8%22%2F%3E%3Cpath%20d%3D%22M14.2%2012.6c1.5.7%202.3%202.1%202.3%203.9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-shield:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.2%2016%205v5.2c0%203.3-2.4%205.7-6%206.6-3.6-.9-6-3.3-6-6.6V5z%22%2F%3E%3Cpath%20d%3D%22M7.6%209.8%209.4%2011.6l3.2-3.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.2%2016%205v5.2c0%203.3-2.4%205.7-6%206.6-3.6-.9-6-3.3-6-6.6V5z%22%2F%3E%3Cpath%20d%3D%22M7.6%209.8%209.4%2011.6l3.2-3.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-route:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%225.5%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2214.5%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M7.5%205.5h5a2%202%200%200%201%202%202v5%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%225.5%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2214.5%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M7.5%205.5h5a2%202%200%200%201%202%202v5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-chart:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016V10M10%2016V4.5M16%2016v-8%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016V10M10%2016V4.5M16%2016v-8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-plus:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204.5v11M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204.5v11M4.5%2010h11%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-pencil:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.2%203.6%2016.4%206.8%207.6%2015.6H4.4v-3.2z%22%2F%3E%3Cpath%20d%3D%22M11.6%205.2l3.2%203.2%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13.2%203.6%2016.4%206.8%207.6%2015.6H4.4v-3.2z%22%2F%3E%3Cpath%20d%3D%22M11.6%205.2l3.2%203.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-trash:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%206.5h11M8.5%206.5v-2h3v2%22%2F%3E%3Cpath%20d%3D%22M6.6%206.5l.7%209.2a1%201%200%200%200%201%20.9h3.4a1%201%200%200%200%201-.9l.7-9.2%22%2F%3E%3Cpath%20d%3D%22M8.7%209.5v4.4M11.3%209.5v4.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%206.5h11M8.5%206.5v-2h3v2%22%2F%3E%3Cpath%20d%3D%22M6.6%206.5l.7%209.2a1%201%200%200%200%201%20.9h3.4a1%201%200%200%200%201-.9l.7-9.2%22%2F%3E%3Cpath%20d%3D%22M8.7%209.5v4.4M11.3%209.5v4.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-export:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5v9%22%2F%3E%3Cpath%20d%3D%22M6.6%209.4%2010%2012.8l3.4-3.4%22%2F%3E%3Cpath%20d%3D%22M4%2016.5h12%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5v9%22%2F%3E%3Cpath%20d%3D%22M6.6%209.4%2010%2012.8l3.4-3.4%22%2F%3E%3Cpath%20d%3D%22M4%2016.5h12%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-import:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2012.8v-9%22%2F%3E%3Cpath%20d%3D%22M6.6%207.2%2010%203.8l3.4%203.4%22%2F%3E%3Cpath%20d%3D%22M4%2016.5h12%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2012.8v-9%22%2F%3E%3Cpath%20d%3D%22M6.6%207.2%2010%203.8l3.4%203.4%22%2F%3E%3Cpath%20d%3D%22M4%2016.5h12%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-filter:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5h13l-5%206v5.3l-3-1.6v-3.7z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5h13l-5%206v5.3l-3-1.6v-3.7z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-search:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%224.8%22%2F%3E%3Cpath%20d%3D%22M12.6%2012.6%2016.4%2016.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%224.8%22%2F%3E%3Cpath%20d%3D%22M12.6%2012.6%2016.4%2016.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-refresh:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2010a6%206%200%201%201-1.9-4.4%22%2F%3E%3Cpath%20d%3D%22M16.2%203.8v3.7h-3.7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2010a6%206%200%201%201-1.9-4.4%22%2F%3E%3Cpath%20d%3D%22M16.2%203.8v3.7h-3.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-bell:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.3%208.2a3.7%203.7%200%200%201%207.4%200c0%203.3%201.4%204.5%201.4%204.5H4.9s1.4-1.2%201.4-4.5z%22%2F%3E%3Cpath%20d%3D%22M8.4%2015.4a1.7%201.7%200%200%200%203.2%200%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.3%208.2a3.7%203.7%200%200%201%207.4%200c0%203.3%201.4%204.5%201.4%204.5H4.9s1.4-1.2%201.4-4.5z%22%2F%3E%3Cpath%20d%3D%22M8.4%2015.4a1.7%201.7%200%200%200%203.2%200%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-pin:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2017.4s5.5-5.2%205.5-9.2A5.5%205.5%200%200%200%204.5%208.2c0%204%205.5%209.2%205.5%209.2z%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228.2%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2017.4s5.5-5.2%205.5-9.2A5.5%205.5%200%200%200%204.5%208.2c0%204%205.5%209.2%205.5%209.2z%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228.2%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-money:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225.6%22%20width%3D%2214%22%20height%3D%228.8%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225.6%22%20width%3D%2214%22%20height%3D%228.8%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.sf-mi-receipt:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%203.5h9v13l-1.8-1.3-1.7%201.3-1.9-1.3-1.7%201.3-1.9-1.3z%22%2F%3E%3Cpath%20d%3D%22M8%207.5h4M8%2010.5h4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%203.5h9v13l-1.8-1.3-1.7%201.3-1.9-1.3-1.7%201.3-1.9-1.3z%22%2F%3E%3Cpath%20d%3D%22M8%207.5h4M8%2010.5h4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+
+/* ---------------------------------------------------------------------------
+   Top menu bar: the core entries are drawn by Dolibarr with Font Awesome
+   glyphs, which do not match the SEEF Ops icon set. Same trick as for the
+   module menus: hide the glyph and draw our own shape with a CSS mask.
+   Purely visual, no core file is touched.
+   --------------------------------------------------------------------------- */
+
+.topmenuimage.accounting,
+.topmenuimage.agenda,
+.topmenuimage.bank,
+.topmenuimage.billing,
+.topmenuimage.commercial,
+.topmenuimage.companies,
+.topmenuimage.ecm,
+.topmenuimage.home,
+.topmenuimage.hrm,
+.topmenuimage.knowledgemanagement,
+.topmenuimage.members,
+.topmenuimage.mrp,
+.topmenuimage.products,
+.topmenuimage.project,
+.topmenuimage.ticket,
+.topmenuimage.tools,
+.topmenuimage.website {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.topmenuimage.accounting > span,
+.topmenuimage.agenda > span,
+.topmenuimage.bank > span,
+.topmenuimage.billing > span,
+.topmenuimage.commercial > span,
+.topmenuimage.companies > span,
+.topmenuimage.ecm > span,
+.topmenuimage.home > span,
+.topmenuimage.hrm > span,
+.topmenuimage.knowledgemanagement > span,
+.topmenuimage.members > span,
+.topmenuimage.mrp > span,
+.topmenuimage.products > span,
+.topmenuimage.project > span,
+.topmenuimage.ticket > span,
+.topmenuimage.tools > span,
+.topmenuimage.website > span {
+	display: none;
+}
+
+.topmenuimage.accounting:before,
+.topmenuimage.agenda:before,
+.topmenuimage.bank:before,
+.topmenuimage.billing:before,
+.topmenuimage.commercial:before,
+.topmenuimage.companies:before,
+.topmenuimage.ecm:before,
+.topmenuimage.home:before,
+.topmenuimage.hrm:before,
+.topmenuimage.knowledgemanagement:before,
+.topmenuimage.members:before,
+.topmenuimage.mrp:before,
+.topmenuimage.products:before,
+.topmenuimage.project:before,
+.topmenuimage.ticket:before,
+.topmenuimage.tools:before,
+.topmenuimage.website:before {
+	content: '';
+	display: block;
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 18px 18px;
+	mask-size: 18px 18px;
+	opacity: .85;
+	transition: opacity var(--sfx-t);
+}
+
+.tmenuimage:hover:before,
+.tmenusel .topmenuimage:before { opacity: 1; }
+
+.topmenuimage.accounting:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.5%22%20y%3D%223.5%22%20width%3D%2211%22%20height%3D%2213%22%20rx%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M7.5%203.5v13M10.5%207.5h3M10.5%2010.5h3%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.5%22%20y%3D%223.5%22%20width%3D%2211%22%20height%3D%2213%22%20rx%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M7.5%203.5v13M10.5%207.5h3M10.5%2010.5h3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.agenda:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%225%22%20width%3D%2213%22%20height%3D%2211.5%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3.5%208.5h13M7%203.5V6M13%203.5V6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%225%22%20width%3D%2213%22%20height%3D%2211.5%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3.5%208.5h13M7%203.5V6M13%203.5V6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.bank:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225.6%22%20width%3D%2214%22%20height%3D%228.8%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225.6%22%20width%3D%2214%22%20height%3D%228.8%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.billing:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%203.5h9v13l-1.8-1.3-1.7%201.3-1.9-1.3-1.7%201.3-1.9-1.3z%22%2F%3E%3Cpath%20d%3D%22M8%207.5h4M8%2010.5h4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%203.5h9v13l-1.8-1.3-1.7%201.3-1.9-1.3-1.7%201.3-1.9-1.3z%22%2F%3E%3Cpath%20d%3D%22M8%207.5h4M8%2010.5h4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.commercial:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5H9l7%207-4.5%204.5-7-7z%22%2F%3E%3Ccircle%20cx%3D%226.9%22%20cy%3D%227.9%22%20r%3D%221.1%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%204.5H9l7%207-4.5%204.5-7-7z%22%2F%3E%3Ccircle%20cx%3D%226.9%22%20cy%3D%227.9%22%20r%3D%221.1%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.companies:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.5%22%20y%3D%223.5%22%20width%3D%228%22%20height%3D%2213%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M12.5%208.5h3v8h-3%22%2F%3E%3Cpath%20d%3D%22M7%207h3M7%2010h3M7%2013h3%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224.5%22%20y%3D%223.5%22%20width%3D%228%22%20height%3D%2213%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M12.5%208.5h3v8h-3%22%2F%3E%3Cpath%20d%3D%22M7%207h3M7%2010h3M7%2013h3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.ecm:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%203.5H6.5A1.5%201.5%200%200%200%205%205v10a1.5%201.5%200%200%200%201.5%201.5h7A1.5%201.5%200%200%200%2015%2015V7z%22%2F%3E%3Cpath%20d%3D%22M11.5%203.5V7H15%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%203.5H6.5A1.5%201.5%200%200%200%205%205v10a1.5%201.5%200%200%200%201.5%201.5h7A1.5%201.5%200%200%200%2015%2015V7z%22%2F%3E%3Cpath%20d%3D%22M11.5%203.5V7H15%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.home:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%209.8%2010%204.2l6.5%205.6V16a1.5%201.5%200%200%201-1.5%201.5h-3v-4.4H8v4.4H5A1.5%201.5%200%200%201%203.5%2016z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%209.8%2010%204.2l6.5%205.6V16a1.5%201.5%200%200%201-1.5%201.5h-3v-4.4H8v4.4H5A1.5%201.5%200%200%201%203.5%2016z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.hrm:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227.6%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M3.5%2016.5c0-2.8%202-4.6%204.5-4.6s4.5%201.8%204.5%204.6%22%2F%3E%3Cpath%20d%3D%22M13.4%205.7a2.6%202.6%200%200%201%200%203.8%22%2F%3E%3Cpath%20d%3D%22M14.2%2012.6c1.5.7%202.3%202.1%202.3%203.9%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227.6%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M3.5%2016.5c0-2.8%202-4.6%204.5-4.6s4.5%201.8%204.5%204.6%22%2F%3E%3Cpath%20d%3D%22M13.4%205.7a2.6%202.6%200%200%201%200%203.8%22%2F%3E%3Cpath%20d%3D%22M14.2%2012.6c1.5.7%202.3%202.1%202.3%203.9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.knowledgemanagement:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%203.5H6.5A1.5%201.5%200%200%200%205%205v10a1.5%201.5%200%200%200%201.5%201.5h7A1.5%201.5%200%200%200%2015%2015V7z%22%2F%3E%3Cpath%20d%3D%22M11.5%203.5V7H15%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.5%203.5H6.5A1.5%201.5%200%200%200%205%205v10a1.5%201.5%200%200%200%201.5%201.5h7A1.5%201.5%200%200%200%2015%2015V7z%22%2F%3E%3Cpath%20d%3D%22M11.5%203.5V7H15%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.members:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227.6%22%20r%3D%222.8%22%2F%3E%3Cpath%20d%3D%22M4.5%2016.5c0-3%202.4-5%205.5-5s5.5%202%205.5%205%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227.6%22%20r%3D%222.8%22%2F%3E%3Cpath%20d%3D%22M4.5%2016.5c0-3%202.4-5%205.5-5s5.5%202%205.5%205%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.mrp:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5%2016.5%207v6L10%2016.5%203.5%2013V7z%22%2F%3E%3Cpath%20d%3D%22M3.5%207%2010%2010.5%2016.5%207M10%2010.5v6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5%2016.5%207v6L10%2016.5%203.5%2013V7z%22%2F%3E%3Cpath%20d%3D%22M3.5%207%2010%2010.5%2016.5%207M10%2010.5v6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.products:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5%2016.5%207v6L10%2016.5%203.5%2013V7z%22%2F%3E%3Cpath%20d%3D%22M3.5%207%2010%2010.5%2016.5%207M10%2010.5v6%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203.5%2016.5%207v6L10%2016.5%203.5%2013V7z%22%2F%3E%3Cpath%20d%3D%22M3.5%207%2010%2010.5%2016.5%207M10%2010.5v6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.project:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206.2A1.7%201.7%200%200%201%205.2%204.5h2.6l1.5%201.8h5.4a1.7%201.7%200%200%201%201.7%201.7v6.3a1.7%201.7%200%200%201-1.7%201.7H5.2a1.7%201.7%200%200%201-1.7-1.7z%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206.2A1.7%201.7%200%200%201%205.2%204.5h2.6l1.5%201.8h5.4a1.7%201.7%200%200%201%201.7%201.7v6.3a1.7%201.7%200%200%201-1.7%201.7H5.2a1.7%201.7%200%200%201-1.7-1.7z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.ticket:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206.5h12v2.2a1.3%201.3%200%200%200%200%202.6v2.2H4v-2.2a1.3%201.3%200%200%200%200-2.6z%22%2F%3E%3Cpath%20d%3D%22M9%206.5v7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206.5h12v2.2a1.3%201.3%200%200%200%200%202.6v2.2H4v-2.2a1.3%201.3%200%200%200%200-2.6z%22%2F%3E%3Cpath%20d%3D%22M9%206.5v7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.tools:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206.5h13M3.5%2010h13M3.5%2013.5h13%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%226.5%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2210%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2213.5%22%20r%3D%221.7%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%206.5h13M3.5%2010h13M3.5%2013.5h13%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%226.5%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2210%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2213.5%22%20r%3D%221.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.topmenuimage.website:before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8.5%205.5H5.6a1.6%201.6%200%200%200-1.6%201.6v7.3a1.6%201.6%200%200%200%201.6%201.6h7.3a1.6%201.6%200%200%200%201.6-1.6v-2.9%22%2F%3E%3Cpath%20d%3D%22M11.6%203.5h4.9v4.9%22%2F%3E%3Cpath%20d%3D%22M16.2%203.8%2010.6%209.4%22%2F%3E%3C%2Fsvg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8.5%205.5H5.6a1.6%201.6%200%200%200-1.6%201.6v7.3a1.6%201.6%200%200%200%201.6%201.6h7.3a1.6%201.6%200%200%200%201.6-1.6v-2.9%22%2F%3E%3Cpath%20d%3D%22M11.6%203.5h4.9v4.9%22%2F%3E%3Cpath%20d%3D%22M16.2%203.8%2010.6%209.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Left menu: the core entries keep Dolibarr's Font Awesome glyphs, so they are
+   at least matched to the weight and tone of the SEEF Ops icon set - one muted
+   colour, one optical size, no coloured pictograms in the navigation.
+   --------------------------------------------------------------------------- */
+
+.vmenu .fas,
+.vmenu .far,
+.vmenu .fab,
+.vmenu .fa {
+	font-size: 13.5px;
+	line-height: 1;
+	opacity: .72;
+	color: inherit;
+	transition: opacity var(--sfx-t);
+}
+
+.vmenu:hover .fas,
+.vmenu:hover .far,
+.vmenu.active .fas,
+.vmenu.active .far { opacity: 1; }
+
+.vmenu svg.seefops-icon { opacity: .9; }
+.vmenu:hover svg.seefops-icon,
+.vmenu.active svg.seefops-icon { opacity: 1; }

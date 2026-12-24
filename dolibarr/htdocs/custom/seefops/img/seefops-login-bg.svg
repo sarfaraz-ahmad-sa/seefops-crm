@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 SEEF Systems. All rights reserved. Decorative login backdrop. -->
+<!-- This file is part of SEEF Ops, a module for Dolibarr ERP & CRM.
+  SEEF Ops is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License as published by the Free Software Foundation, either version 3 of
+  the License, or (at your option) any later version. SEEF Ops is distributed in the hope that
+  it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  more details: <https://www.gnu.org/licenses/>. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="800" fill="#FAFAFA"/>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0v32" fill="none" stroke="#09090B" stroke-opacity=".035" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="1010" cy="170" r="150" fill="none" stroke="#09090B" stroke-opacity=".05" stroke-width="1.5"/>
+  <circle cx="1010" cy="170" r="230" fill="none" stroke="#09090B" stroke-opacity=".035" stroke-width="1.5"/>
+  <circle cx="120" cy="690" r="170" fill="none" stroke="#09090B" stroke-opacity=".05" stroke-width="1.5"/>
+</svg>

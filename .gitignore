@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Local runtime / evaluation artifacts (not part of the product)
+/downloads/
+/espocrm/
+/logs/
+/tmp/
+/backups/
+/php-server.log
+*.log
+
+# Dolibarr runtime data and local configuration (contains credentials)
+/dolibarr/documents/
+/dolibarr/htdocs/conf/conf.php
+/dolibarr/htdocs/conf/conf.php.old
+/dolibarr/htdocs/conf/conf.php.bak-*

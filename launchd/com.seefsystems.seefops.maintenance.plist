@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.seefsystems.seefops.maintenance</string>
+
+	<!-- Nightly at 02:15: database + documents backup, retention cleanup,
+	     Dolibarr scheduled jobs (Cron module) and log rotation. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/imac/CRM_Eval/tools/seefops-maintenance.sh</string>
+	</array>
+
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>2</integer>
+		<key>Minute</key>
+		<integer>15</integer>
+	</dict>
+
+	<!-- The script writes its own readable log to logs/maintenance.log;
+	     anything unexpected lands next to it. -->
+	<key>StandardErrorPath</key>
+	<string>/Users/imac/CRM_Eval/logs/maintenance.err.log</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>

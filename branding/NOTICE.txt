@@ -1,0 +1,88 @@
+SEEF Ops — notices and licences
+Copyright (C) 2026 SEEF Systems. All rights reserved.
+
+================================================================================
+ABOUT THIS PRODUCT
+================================================================================
+
+SEEF Ops is a business management suite built on Dolibarr ERP & CRM.
+It consists of two parts:
+
+  1. The Dolibarr ERP & CRM core (menus, invoices, PDF engine, database layer),
+     which is software by the Dolibarr project and is licensed under GPLv3.
+
+  2. SEEF Ops: the custom module htdocs/custom/seefops/, the SEEF Ops branding
+     (name, logo, icons, theme, colours) and the configuration shipped with it.
+     Copyright (C) 2026 SEEF Systems. SEEF Ops is released under the same
+     GPLv3 licence, so the whole product you receive is free software.
+
+The two parts are kept strictly apart on disk: not a single file of the Dolibarr
+core has been modified. All SEEF Ops code lives in htdocs/custom/seefops/.
+
+================================================================================
+DOLIBARR ERP & CRM — GPL-3.0-or-later
+================================================================================
+
+Dolibarr ERP & CRM
+Copyright (C) the Dolibarr project and its contributors.
+Licensed under the GNU General Public License, version 3 or later (GPL-3+).
+The full licence text is in the COPYING file at the root of this distribution.
+More information: https://www.gnu.org/licenses/gpl-3.0.txt
+
+================================================================================
+SEEF OPS MODULE — GPL-3.0-or-later
+================================================================================
+
+SEEF Ops (module directory htdocs/custom/seefops/)
+Copyright (C) 2026 SEEF Systems.
+
+This module is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+This module is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this
+program. If not, see <https://www.gnu.org/licenses/>.
+
+Source code: the complete corresponding source of this distribution — the Dolibarr
+software together with every modification and every module made by SEEF Systems —
+is provided with this distribution and is available on request from SEEF Systems
+at the contact address below.
+
+================================================================================
+HOW THIS AFFECTS YOU (END USER)
+================================================================================
+
+1. You may use, study, modify and redistribute this software under GPLv3,
+   including the SEEF Ops module.
+2. The GPLv3 licence text (COPYING) and the copyright notices of the original
+   authors must be kept intact.
+3. If you redistribute a copy, you must pass on the same licence and the
+   corresponding source code.
+4. SEEF Systems brand names and logos (SEEF Systems, SEEF Ops) are not covered by
+   GPLv3. They are brand names of SEEF Systems and may not be reused without
+   written permission. The same applies to the name Dolibarr, which is a
+   trademark of the Dolibarr foundation: it is only used here factually, to say
+   what this product is built on.
+
+================================================================================
+BUNDLED THIRD-PARTY LIBRARIES
+================================================================================
+
+This product bundles third-party PHP and JavaScript libraries, each under its own
+licence (MIT, LGPL, BSD, Apache-2.0, ...). All of them are GPLv3 compatible. The
+inventory is in THIRD_PARTY_LICENSES.md, and the notice of the libraries bundled
+inside the SEEF Ops module (Mermaid) is in
+htdocs/custom/seefops/NOTICE.txt. Their licences are unaffected by the terms above.
+
+================================================================================
+CONTACT
+================================================================================
+
+SEEF Systems
+[address to be filled in]
+[email to be filled in]
+[website to be filled in]

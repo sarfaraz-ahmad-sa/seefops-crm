@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.seefsystems.seefops.web</string>
+
+	<!-- Keeps the SEEF Ops CRM answering on http://localhost:8081.
+	     The server binds to 127.0.0.1 only, so it is never exposed to the network. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/php</string>
+		<string>-S</string>
+		<string>127.0.0.1:8081</string>
+		<string>-t</string>
+		<string>/Users/imac/CRM_Eval/dolibarr/htdocs</string>
+		<string>/Users/imac/CRM_Eval/dolibarr-router.php</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>/Users/imac/CRM_Eval</string>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+
+	<!-- php -S writes both its request log and its PHP errors to stderr. -->
+	<key>StandardErrorPath</key>
+	<string>/Users/imac/CRM_Eval/logs/web.log</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>
