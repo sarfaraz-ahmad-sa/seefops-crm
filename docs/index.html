@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdro
 .frame .bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
 .frame .bar span{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
 .frame .url{margin-left:10px;flex:1;max-width:360px;height:24px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;font-size:11.5px;color:var(--muted);gap:6px}
-.frame img{width:100%}
+.frame img{width:100%;height:auto;display:block}
 /* trust strip */
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:54px auto 0;max-width:1120px}
 .strip div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px;text-align:left;box-shadow:var(--sh)}
@@ -81,7 +81,7 @@ section{padding:76px 0 0}
 .shot{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
 .shot.wide{grid-column:1/-1}
 .shot a.thumb{display:block;position:relative;overflow:hidden;background:var(--inset);border-bottom:1px solid var(--line)}
-.shot img{width:100%;transition:transform .35s ease}
+.shot img{width:100%;height:auto;display:block;transition:transform .35s ease}
 .shot a.thumb:hover img{transform:scale(1.012)}
 .shot .cap{padding:16px 18px 18px}
 .shot h3{margin:0 0 4px;font-size:15.5px;font-weight:620}
