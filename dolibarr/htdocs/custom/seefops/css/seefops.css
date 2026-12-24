@@ -1642,3 +1642,25 @@ a.active .sf-mi:before,
 .vmenu svg.seefops-icon { opacity: .9; }
 .vmenu:hover svg.seefops-icon,
 .vmenu.active svg.seefops-icon { opacity: 1; }
+
+/* ---------------------------------------------------------------------------
+   Wide-screen tables must never stretch the whole page
+   Dolibarr renders the content area as a table-cell, so a wide data table
+   (pipeline, data bank, HR, ...) used to push the page wider than the window
+   and clip the right-hand side. Clamp the content column on desktop; wide
+   tables then scroll inside their own .div-table-responsive wrapper.
+   --------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+	body:has(.seefops-page) #id-right {
+		width: calc(100vw - 310px) !important;
+		max-width: calc(100vw - 310px) !important;
+		overflow-x: auto !important;
+	}
+	body:has(.seefops-page) .fiche {
+		max-width: 100% !important;
+	}
+	body:has(.seefops-page) .seefops-page {
+		max-width: 100% !important;
+		overflow-x: auto !important;
+	}
+}

@@ -114,6 +114,19 @@ footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-cont
 footer a{color:var(--ink-2);text-decoration:none;font-weight:500}
 footer a:hover{text-decoration:underline}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* demo video */
+#demo{padding-top:70px}
+.video-shell{max-width:1080px;margin:0 auto;border-radius:18px;overflow:hidden;background:#0B0B0D;border:1px solid #27272A;box-shadow:var(--sh-lg);position:relative}
+.video-shell video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0B0B0D;outline:none}
+.video-meta{max-width:1080px;margin:14px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:12.5px}
+.video-meta .left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.video-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
+.video-meta a{color:var(--ink-2);font-weight:550;text-decoration:none;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:5px 10px;box-shadow:var(--sh)}
+.video-meta a:hover{background:var(--inset)}
+.chapters{max-width:1080px;margin:20px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chapters span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);box-shadow:var(--sh)}
+.chapters span b{color:var(--blue);font-weight:650}
 </style>
 </head>
 <body>
@@ -127,6 +140,7 @@ footer a:hover{text-decoration:underline}
       <span>SEEF Ops <small>Machinery Sales CRM</small></span>
     </a>
     <nav class="links">
+      <a href="#demo">Demo video</a>
       <a href="#features">Features</a>
       <a href="#screens">Screens</a>
       <a href="#stack">Tech</a>
@@ -144,7 +158,8 @@ footer a:hover{text-decoration:underline}
     <h1>Sell more cranes.<br>Run the <span>whole pipeline</span> from one place.</h1>
     <p class="lede">SEEF Ops is a complete machinery sales CRM — leads, follow-ups, distribution, quotations, equipment, HR &amp; payroll and access control — wrapped in a clean, consistent SEEF-branded interface.</p>
     <div class="cta">
-      <a class="btn primary" href="#screens">Explore the screens</a>
+      <a class="btn primary" href="#demo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.2 1.8v10.4L12 7z" fill="currentColor"/></svg> Watch the 59-second demo</a>
+      <a class="btn ghost" href="#screens">Explore the screens</a>
       <a class="btn ghost" href="https://github.com/sarfaraz-ahmad-sa/seefops-crm" target="_blank" rel="noopener">View source on GitHub</a>
     </div>
     <div class="frame">
@@ -156,6 +171,39 @@ footer a:hover{text-decoration:underline}
       <div><b>3 locations</b><span>Karachi · Lahore · Islamabad yards</span></div>
       <div><b>12+ screens</b><span>Sales, HR, access and reports</span></div>
       <div><b>GPLv3</b><span>Open source, no lock-in</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:760px;margin-left:auto;margin-right:auto;text-align:center">
+      <p class="kicker">Full demo video · 0:59</p>
+      <h2>Watch SEEF Ops in action.</h2>
+      <p>A real screen recording of the live application — including a new lead being created from scratch.</p>
+    </div>
+    <div class="video-shell">
+      <video controls playsinline preload="metadata" poster="media/seefops-full-demo-poster.jpg" width="1280" height="720" aria-label="SEEF Ops full product demo video">
+        <source src="media/seefops-full-demo.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="media/seefops-full-demo.mp4">Download the demo video (MP4, 3.6 MB)</a>.
+      </video>
+    </div>
+    <div class="video-meta">
+      <span class="left"><span class="dot"></span> Recorded from the live SEEF Ops application on localhost:8081 · 1280×720 · H.264 · no audio</span>
+      <a href="media/seefops-full-demo.mp4" download>Download MP4 ↓</a>
+    </div>
+    <div class="chapters" aria-label="Video chapters">
+      <span><b>01</b> Dashboard KPIs</span>
+      <span><b>02</b> Pipeline</span>
+      <span><b>03</b> Add a lead</span>
+      <span><b>04</b> Lead saved</span>
+      <span><b>05</b> Today's Work</span>
+      <span><b>06</b> Lead Data Bank</span>
+      <span><b>07</b> Team Performance</span>
+      <span><b>08</b> Machinery Sales</span>
+      <span><b>09</b> HR &amp; Payroll</span>
+      <span><b>10</b> Access Control</span>
     </div>
   </div>
 </section>
@@ -287,6 +335,7 @@ footer a:hover{text-decoration:underline}
       <div style="display:flex;gap:18px;flex-wrap:wrap">
         <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm" target="_blank" rel="noopener">GitHub repository</a>
         <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm/blob/main/README.md" target="_blank" rel="noopener">Documentation</a>
+        <a href="media/seefops-full-demo.mp4" download>Demo video (MP4)</a>
         <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 licence</a>
       </div>
     </div>

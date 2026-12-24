@@ -62,13 +62,21 @@ The reference deployment is configured for **SEEF Systems** (Karachi, Pakistan),
 
 ## Demo
 
-### 1. Visual product tour (public, no install needed)
+### 1. Full demo video (59 seconds)
+
+**▶ [Watch / download the demo video (MP4, 3.6 MB)](docs/media/seefops-full-demo.mp4)**
+
+A real recording of the live application at `localhost:8081`: Dashboard KPIs → Pipeline → **creating a new lead from scratch** → saved lead detail → Today's Work → Lead Data Bank → Team Performance → Machinery Sales → HR & Payroll → Access Control.
+
+It is embedded on the product tour page below. The video has no audio, is 1280×720 H.264 and is released under the same GPL-3.0-or-later licence as the project.
+
+### 2. Visual product tour (public, no install needed)
 
 **<https://sarfaraz-ahmad-sa.github.io/seefops-crm/>**
 
-A curated screenshot tour of every screen: dashboard, pipeline, lead detail, today's work, lead data bank, team performance, machinery sales, HR & payroll and access control.
+A polished static tour with the full demo video embedded, plus screenshots of every screen: dashboard, pipeline, lead detail, today's work, lead data bank, team performance, machinery sales, HR & payroll and access control.
 
-### 2. Hands-on local demo
+### 3. Hands-on local demo
 
 The full application is running on the reference machine at:
 
@@ -84,7 +92,7 @@ The full application is running on the reference machine at:
 
 > **Demo credentials are intentionally not stored in the public repository.** On the reference machine, use the password shared privately, or run `Reset SEEF Ops Password.command` to set a new one. On a fresh install, the password is whatever you configure during Dolibarr setup.
 
-### 3. Demo script for a sales walkthrough (10 minutes)
+### 4. Demo script for a sales walkthrough (10 minutes)
 
 1. **Dashboard** — point out Total leads, Won deals, Revenue, Weighted pipeline and Open pipeline; change the period filter.
 2. **Pipeline** — filter by stage/source; open the SANY STC500 won deal; show the duplicate-flagged lead.
@@ -279,7 +287,10 @@ The repository contains the full Dolibarr 24.0.4 core plus the SEEF Ops module a
 ├── tools/                           ← operations scripts (see below)
 ├── launchd/                         ← macOS LaunchAgent plists (web server + nightly maintenance)
 ├── docs/
-│   ├── index.html                   ← static product tour (GitHub Pages)
+│   ├── index.html                   ← static product tour (GitHub Pages) with embedded demo video
+│   ├── media/
+│   │   ├── seefops-full-demo.mp4    ← 59-second full product demo (1280×720, H.264, 3.6 MB)
+│   │   └── seefops-full-demo-poster.jpg
 │   └── screenshots/                 ← PNG screenshots used by README and tour
 ├── backups/                         ← runtime DB dumps + document archives (gitignored)
 ├── logs/                            ← runtime logs (gitignored)
@@ -334,6 +345,7 @@ All scripts live in `tools/` and are safe to run repeatedly.
 - **Least privilege** — Sales Team group has only the rights a marketer needs.
 - **Secrets never committed** — `conf.php`, database dumps, `.env`-style files, logs, backups and documents are gitignored; history was scanned before publication.
 - **Verified** — PHP lint on all 50+ module files, file-geometry test for all 66 icons (20×20 grid), authenticated smoke tests across every module page and core page, end-to-end lead creation test as a non-admin Sales Team user, backup restore test, health check 11 OK / 0 failures.
+- **Demo video is a real capture** — during recording a lead (*Quetta Cranes & Equipment*, WhatsApp source, PKR 3,500,000) was created through the real UI and saved to the database; the recording pauses on the resulting lead card with the "Saved" confirmation. The recording is available at [docs/media/seefops-full-demo.mp4](docs/media/seefops-full-demo.mp4).
 
 ---
 
