@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEEF Ops — Machinery Sales CRM · Product tour</title>
+<meta name="description" content="SEEF Ops is a complete machinery sales CRM built on Dolibarr 24.0.4: leads, pipeline, quotations, equipment catalogue, HR & payroll, access control and a consistent SEEF-branded interface.">
+<meta property="og:title" content="SEEF Ops — Machinery Sales CRM">
+<meta property="og:description" content="Leads, pipeline, quotations, machinery catalogue, HR & payroll and role-based access in one clean CRM.">
+<meta property="og:image" content="screenshots/dashboard.png">
+<style>
+:root{
+  --ink:#18181B; --ink-2:#3F3F46; --muted:#71717A; --faint:#A1A1AA;
+  --bg:#FAFAFA; --surface:#FFFFFF; --inset:#F4F4F5; --line:#E4E4E7; --line-2:#D4D4D8;
+  --blue:#2B7FFF; --blue-soft:#EAF3FF; --green:#16A34A; --green-soft:#ECFDF3; --amber:#D97706; --amber-soft:#FFF7E6;
+  --r:14px; --r-sm:10px; --sh:0 1px 2px rgba(24,24,27,.05),0 1px 3px rgba(24,24,27,.04);
+  --sh-lg:0 20px 50px -18px rgba(24,24,27,.28),0 8px 20px -10px rgba(24,24,27,.16);
+  --font:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none;font-size:17px}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.brand .mark svg{width:20px;height:20px}
+.brand small{display:block;font-size:11px;font-weight:450;color:var(--muted);letter-spacing:.02em;line-height:1.2}
+.nav .links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav .links a{padding:7px 11px;border-radius:8px;text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.nav .links a:hover{background:var(--inset);color:var(--ink)}
+.nav .links a.gh{margin-left:6px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--sh)}
+@media(max-width:780px){.nav .links a:not(.gh){display:none}}
+/* hero */
+.hero{padding:64px 0 28px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:550;color:var(--ink-2);box-shadow:var(--sh)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block;box-shadow:0 0 0 3px var(--green-soft)}
+.hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.05;letter-spacing:-.035em;font-weight:680;margin:22px auto 16px;max-width:900px}
+.hero h1 span{color:var(--blue)}
+.hero p.lede{font-size:clamp(16px,1.7vw,19px);color:var(--muted);max-width:720px;margin:0 auto;line-height:1.55}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:560;font-size:14.5px;border:1px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:var(--sh)}
+.btn.primary:hover{background:#27272A}
+.btn.ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink);box-shadow:var(--sh)}
+.btn.ghost:hover{background:var(--inset)}
+/* browser frame */
+.frame{margin:46px auto 0;max-width:1120px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-lg);overflow:hidden}
+.frame .bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--inset);border-bottom:1px solid var(--line)}
+.frame .bar span{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.frame .url{margin-left:10px;flex:1;max-width:360px;height:24px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;font-size:11.5px;color:var(--muted);gap:6px}
+.frame img{width:100%}
+/* trust strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:54px auto 0;max-width:1120px}
+.strip div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px;text-align:left;box-shadow:var(--sh)}
+.strip b{display:block;font-size:22px;letter-spacing:-.02em;font-weight:650}
+.strip span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.strip{grid-template-columns:1fr}}
+/* sections */
+section{padding:76px 0 0}
+.sec-head{max-width:700px;margin-bottom:34px}
+.kicker{font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+.sec-head h2{font-size:clamp(26px,3.3vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;font-weight:650}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{border-color:var(--line-2);box-shadow:0 10px 24px -14px rgba(24,24,27,.22)}
+.card .ico{width:34px;height:34px;border-radius:9px;background:var(--inset);display:grid;place-items:center;margin-bottom:14px;color:var(--ink-2);font-weight:650;font-size:14px}
+.card h3{margin:0 0 6px;font-size:15.5px;font-weight:620;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+/* screens */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.shot.wide{grid-column:1/-1}
+.shot a.thumb{display:block;position:relative;overflow:hidden;background:var(--inset);border-bottom:1px solid var(--line)}
+.shot img{width:100%;transition:transform .35s ease}
+.shot a.thumb:hover img{transform:scale(1.012)}
+.shot .cap{padding:16px 18px 18px}
+.shot h3{margin:0 0 4px;font-size:15.5px;font-weight:620}
+.shot p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+@media(max-width:760px){.shots{grid-template-columns:1fr}}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.spec{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px}
+.spec small{display:block;color:#A1A1AA;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.spec b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.spec span{display:block;color:#D4D4D8;font-size:13px;margin-top:4px}
+.spec.light{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.spec.light small{color:var(--muted)}
+.spec.light span{color:var(--muted)}
+@media(max-width:960px){.specs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.specs{grid-template-columns:1fr}}
+/* licence + cta */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;box-shadow:var(--sh)}
+@media(max-width:860px){.panel{grid-template-columns:1fr;padding:26px}}
+.list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.list li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:14px}
+.list li:before{content:"";flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--green-soft);border:1px solid #BBF7D0;margin-top:2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2316A34A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:14px}
+.offer{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px}
+.offer h3{margin:0 0 6px;font-size:18px;letter-spacing:-.015em}
+.offer p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:4px 9px;border-radius:6px;background:var(--blue-soft);color:#1D4ED8;margin-bottom:8px}
+/* footer */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:13px}
+footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--ink-2);text-decoration:none;font-weight:500}
+footer a:hover{text-decoration:underline}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="20" height="20"><path d="M32 10a7.5 7.5 0 0 0-7.5 7.5V22h-3.4a2.2 2.2 0 0 0 0 4.4h3.4v4.1c0 7.2 5.1 13.1 12.3 14.2v3.6a2.2 2.2 0 0 0 4.4 0v-3.7c6.4-1.4 11.2-7 11.2-13.9a2.2 2.2 0 0 0-4.4 0c0 5.4-4.4 9.8-9.8 9.8s-9.8-4.4-9.8-9.8v-4.3h7.1a2.2 2.2 0 0 0 0-4.4h-7.1v-4.5a3.1 3.1 0 1 1 6.2 0 2.2 2.2 0 0 0 4.4 0A7.5 7.5 0 0 0 32 10z" fill="#FAFAFA"/><rect x="29.8" y="44.4" width="4.4" height="9.4" rx="2.2" fill="#FAFAFA" opacity=".55"/></svg>
+      </span>
+      <span>SEEF Ops <small>Machinery Sales CRM</small></span>
+    </a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#stack">Tech</a>
+      <a href="#licence">Licence</a>
+      <a class="gh" href="https://github.com/sarfaraz-ahmad-sa/seefops-crm" target="_blank" rel="noopener">View source ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" style="padding-top:64px">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Product tour · built on Dolibarr 24.0.4</span>
+    <h1>Sell more cranes.<br>Run the <span>whole pipeline</span> from one place.</h1>
+    <p class="lede">SEEF Ops is a complete machinery sales CRM — leads, follow-ups, distribution, quotations, equipment, HR &amp; payroll and access control — wrapped in a clean, consistent SEEF-branded interface.</p>
+    <div class="cta">
+      <a class="btn primary" href="#screens">Explore the screens</a>
+      <a class="btn ghost" href="https://github.com/sarfaraz-ahmad-sa/seefops-crm" target="_blank" rel="noopener">View source on GitHub</a>
+    </div>
+    <div class="frame">
+      <div class="bar"><span></span><span></span><span></span><div class="url">🔒 localhost:8081 — SEEF Ops · Dashboard</div></div>
+      <img src="screenshots/dashboard.png" width="2880" height="1800" alt="SEEF Ops dashboard with KPI cards for total leads, won deals, revenue, weighted pipeline and open pipeline">
+    </div>
+    <div class="strip">
+      <div><b>One pipeline</b><span>From first enquiry to won deal</span></div>
+      <div><b>3 locations</b><span>Karachi · Lahore · Islamabad yards</span></div>
+      <div><b>12+ screens</b><span>Sales, HR, access and reports</span></div>
+      <div><b>GPLv3</b><span>Open source, no lock-in</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Why SEEF Ops</p>
+      <h2>Everything a machinery sales team does every day — in one system.</h2>
+      <p>No spreadsheets, no lost WhatsApp enquiries, no guesswork about who is following up what. Each screen does one job well and shares the same visual language.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico">◎</div><h3>Lead pipeline</h3><p>Stages from New Lead to Won, with source, campaign, project, location, revenue, owner and next follow-up date on every lead.</p></div>
+      <div class="card"><div class="ico">⧉</div><h3>Duplicate detection</h3><p>Automatic phone/email duplicate checks, a DUP flag on the pipeline and a dedicated duplicate review data bank.</p></div>
+      <div class="card"><div class="ico">↻</div><h3>Lead distribution</h3><p>Manual assignment, round-robin or load-balanced routing rules with a marketer roster and routing simulator.</p></div>
+      <div class="card"><div class="ico">◷</div><h3>Today's Work</h3><p>A daily worklist of follow-ups due, overdue and stale leads so nothing slips through.</p></div>
+      <div class="card"><div class="ico">↗</div><h3>Team performance</h3><p>Per-marketer matrix: new leads, won deals, conversion rate, revenue and hours for any period.</p></div>
+      <div class="card"><div class="ico">▤</div><h3>Machinery sales</h3><p>Equipment catalogue, quotation creation and sales pipeline, with branded PDF letterhead for proposals, orders and invoices.</p></div>
+      <div class="card"><div class="ico">◫</div><h3>HR &amp; Payroll</h3><p>Attendance register, attendance import, payroll items and an HR dashboard — month by month.</p></div>
+      <div class="card"><div class="ico">⬟</div><h3>Access control</h3><p>Location-aware access, role profiles, team groups and granular permissions for each menu and action.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>One icon language</h3><p>66 custom line icons on one grid, consistent headers, KPI chips, badges, tabs and top-menu icons across the whole product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Screens</p>
+      <h2>A screen for every step of the sale.</h2>
+      <p>Click any screenshot to open it in full size. These are real captures from the running application.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot wide" style="margin:0">
+        <a class="thumb" href="screenshots/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/dashboard.png" width="2880" height="1800" alt="SEEF Ops dashboard"></a>
+        <figcaption class="cap"><h3>Dashboard</h3><p>Total leads, won deals, revenue, weighted and open pipeline at a glance, with period filter and monthly targets.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/pipeline.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/pipeline.png" width="2880" height="1800" alt="Pipeline list"></a>
+        <figcaption class="cap"><h3>Pipeline</h3><p>Every lead with stage chip, owner, source and follow-up status. Filter, flag duplicates and add new leads in one click.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/lead-detail.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/lead-detail.png" width="2880" height="1800" alt="Lead detail card"></a>
+        <figcaption class="cap"><h3>Lead detail</h3><p>The full story of a deal: stage, outcome, contact details, notes, follow-up history and response logging.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/todays-work.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/todays-work.png" width="2880" height="1800" alt="Today's Work"></a>
+        <figcaption class="cap"><h3>Today's Work</h3><p>A marketer's daily list of follow-ups due, overdue and stale leads.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/lead-databank.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/lead-databank.png" width="2880" height="1800" alt="Lead Data Bank"></a>
+        <figcaption class="cap"><h3>Lead Data Bank</h3><p>All leads searchable in one place, with duplicate review and owner filters.</p></figcaption>
+      </figure>
+      <figure class="shot wide" style="margin:0">
+        <a class="thumb" href="screenshots/team-performance.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/team-performance.png" width="2880" height="1800" alt="Team performance matrix"></a>
+        <figcaption class="cap"><h3>Team Performance</h3><p>See who is creating leads, closing deals and converting best — per marketer, per period.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/machinery-sales.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/machinery-sales.png" width="2880" height="1800" alt="Machinery sales"></a>
+        <figcaption class="cap"><h3>Machinery Sales</h3><p>Equipment catalogue, new quotations and the sales pipeline — SANY STC500 50-ton crane included in the demo data.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/hr-payroll.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/hr-payroll.png" width="2880" height="1800" alt="HR and payroll"></a>
+        <figcaption class="cap"><h3>HR &amp; Payroll</h3><p>Attendance register, import, payroll and HR dashboard in tabs.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/access-control.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/access-control.png" width="2880" height="1800" alt="Access control"></a>
+        <figcaption class="cap"><h3>Access control</h3><p>Location master, user locations, role profiles and strict-scope mode for distributed teams.</p></figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <a class="thumb" href="screenshots/login.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/login.png" width="2880" height="1800" alt="SEEF Ops login"></a>
+        <figcaption class="cap"><h3>Branded login</h3><p>SEEF Ops logo, favicon and typography from the first screen.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Under the hood</p>
+      <h2>Mature open-source core. Purpose-built module.</h2>
+      <p>You get the reliability of Dolibarr's 24.0.4 ERP/CRM engine with a focused SEEF Ops layer that is easy to brand, extend and host yourself.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><small>Core</small><b>Dolibarr 24.0.4</b><span>GPL-3.0-or-later · ERP &amp; CRM</span></div>
+      <div class="spec"><small>Custom module</small><b>SEEF Ops 1.0.0</b><span>60 files · zero core edits</span></div>
+      <div class="spec light"><small>Runtime</small><b>PHP 8.1+ · MySQL / MariaDB</b><span>Tested on PHP 8.4 + MySQL</span></div>
+      <div class="spec light"><small>Frontend</small><b>Zero CDN</b><span>Inline SVG icon set · bundled Mermaid</span></div>
+      <div class="spec light"><small>Documents</small><b>Branded PDF models</b><span>Proposals · Orders · Invoices</span></div>
+      <div class="spec light"><small>Languages</small><b>English (US)</b><span>Extensible .lang files</span></div>
+      <div class="spec light"><small>Ops tooling</small><b>Backups · Health · Auto-start</b><span>Nightly dump + restore tested</span></div>
+      <div class="spec"><small>Security</small><b>Role-based access</b><span>bcrypt · CSRF tokens · least privilege</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="licence">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <p class="kicker">Open source · GPLv3</p>
+        <h2 style="font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:0 0 12px">Free software you can trust — and own.</h2>
+        <p style="color:var(--muted);margin:0;font-size:15px">SEEF Ops is released under the GNU General Public License v3.0 or later. You can use it, study it, modify it and run it on your own servers. No vendor lock-in, ever.</p>
+        <ul class="list">
+          <li><span><strong>SEEF Ops module &amp; branding</strong> — © 2026 SEEF Systems, licensed GPL-3.0-or-later</span></li>
+          <li><span><strong>Dolibarr core</strong> — © Dolibarr project &amp; contributors, GPL-3.0-or-later</span></li>
+          <li><span>Keep the licence text and copyright notices when you redistribute</span></li>
+          <li><span>Source code of the full distribution is available in this repository</span></li>
+        </ul>
+      </div>
+      <div class="offer">
+        <span class="tag">COMMERCIAL SERVICES</span>
+        <h3>Want it running for your team tomorrow?</h3>
+        <p>SEEF Systems offers turnkey setup, branding, customisation, team training, managed hosting and priority support for SEEF Ops.</p>
+        <a class="btn primary" href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener">Talk to SEEF Systems ↗</a>
+        <p class="note">SEEF Ops and SEEF Systems are brand names of SEEF Systems (trademark filing pending). Dolibarr is a trademark of the Dolibarr foundation and is used only to describe the software this product is built on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><strong style="color:var(--ink)">SEEF Ops</strong> — machinery sales CRM by SEEF Systems</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm" target="_blank" rel="noopener">GitHub repository</a>
+        <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm/blob/main/README.md" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://github.com/sarfaraz-ahmad-sa/seefops-crm/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 licence</a>
+      </div>
+    </div>
+    <p class="note">This page is a static product tour made from screenshots of the live application. © 2026 SEEF Systems. SEEF Ops is free software under GPL-3.0-or-later. Built on Dolibarr ERP &amp; CRM.</p>
+  </div>
+</footer>
+
+</body>
+</html>

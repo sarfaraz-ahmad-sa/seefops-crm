@@ -25,7 +25,9 @@ install_agents() {
 			echo "Missing $SRC" >&2
 			return 1
 		fi
-		cp "$SRC" "$DST"
+		# Render the paths for this checkout: the plists in the repository are written
+		# for the reference path (/Users/imac/CRM_Eval) and /usr/local/bin/php.
+		sed -e "s|/Users/imac/CRM_Eval|${SEEF_ROOT}|g" -e "s|/usr/local/bin/php|${SEEF_PHP}|g" "$SRC" > "$DST"
 		# bootout first so a changed plist really gets reloaded
 		launchctl bootout "${DOMAIN}/${LABEL}" >/dev/null 2>&1
 		if launchctl bootstrap "$DOMAIN" "$DST" >/dev/null 2>&1; then

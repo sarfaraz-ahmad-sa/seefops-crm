@@ -2,7 +2,8 @@
 # SEEF Ops shared settings for the helper scripts in this folder.
 # Source this file from the other scripts, do not execute it directly.
 
-SEEF_ROOT="/Users/imac/CRM_Eval"
+# Project root = parent folder of this tools/ directory (works wherever the repo was cloned).
+SEEF_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SEEF_PORT=8081
 SEEF_URL="http://localhost:${SEEF_PORT}"
 SEEF_Htdocs="${SEEF_ROOT}/dolibarr/htdocs"
